@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Murodjon Ergashov</title>
+<meta name="claude:search" content="A one-page personal portfolio for a senior data architect and data engineer with AI and ML experience: profile photo, skills matrix by domain, consulting services, experience timeline, certifications, a CV download and a contact form, with a light and dark theme switch. Also known as a resume site, CV website or personal homepage.">
+<script>
+try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, precise, senior
+   IDEA a consultant's capability sheet: who, what I do, how deep, proof
+   PICTURE portrait plus a skills matrix: every domain with its depth and tools
+   COLOUR pale pink ground, near-black ink, teal lead, claret accent
+   TYPE Libre Franklin 800 display + Libre Franklin text
+   LAYOUT portrait and intro on top, matrix full width under; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff4f0,#261d19);--ink:light-dark(#1a1817,#f3e9e4);--mute:light-dark(#5c4f4a,#b9a8a1);--line:light-dark(#e9c3b8,#3f322c);--teal:light-dark(#0d7680,#4fc3c9);--claret:light-dark(#990f3d,#ff7aa2);--on:light-dark(#fff,#0d1b1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:12px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+a{color:var(--teal)}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:600 16px/1 "Libre Franklin",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--teal);background:transparent;color:var(--teal)}
+.btn.pri{background:var(--teal);color:var(--on)}
+.btn:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px)}
+.top b{font-weight:800;font-size:18px;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:2px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:10px;border-radius:4px;font-weight:500}
+.top nav a:hover{background:var(--card)}
+.tog{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.tog svg{width:20px;height:20px}
+.tog .sun{display:none}
+:root[data-theme=dark] .tog .sun{display:block}:root[data-theme=dark] .tog .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tog .sun{display:block}:root:not([data-theme=light]) .tog .moon{display:none}}
+@media(max-width:860px){.top nav{display:none}}
+@media(max-width:420px){.top .cvbtn{padding:0 12px;font-size:15px}}
+</style>
+<header class="top"><div class="wrap">
+  <b>Murodjon Ergashov</b>
+  <nav aria-label="Sections"><a href="#skills">Skills</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+  <button class="tog" id="tog" type="button" aria-label="Switch light or dark theme" title="Light / dark">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <button class="btn pri cvbtn" type="button">Download CV</button>
+</div></header>
+
+<style>
+.hero .grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ph{width:clamp(170px,20vw,250px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--card);box-shadow:0 0 0 2px var(--teal)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:800}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--teal);margin:10px 0 14px}
+.lead{margin:0;font-size:17px;max-width:64ch}
+.open{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--claret) 12%,transparent);font-weight:600;font-size:15px}
+.open i{width:10px;height:10px;border-radius:50%;background:var(--claret);flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,44px)}
+.stats div{border-top:2px solid var(--ink);padding-top:8px}
+.stats strong{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1;white-space:nowrap}
+.stats span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.hero .grid{grid-template-columns:minmax(0,1fr)}.ph{margin:0 auto}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band hero" aria-labelledby="hname"><div class="wrap">
+  <div class="grid">
+    <div class="ph"><img src="photo.jpg" alt="Portrait of Murodjon Ergashov" width="250" height="250"></div>
+    <div>
+      <h1 id="hname">Murodjon Ergashov</h1>
+      <p class="role">Senior Data Architect · Data Engineer · AI/ML Engineer</p>
+      <p class="lead">I design and build cloud data platforms end to end: warehouses, lakehouses, pipelines and the models behind reporting and AI. Around 7 years across Azure, Microsoft Fabric, Databricks and Snowflake, in banking, logistics, gaming and finance. Based in Dubai.</p>
+      <span class="open"><i></i>Open to data architect, lead and data engineering manager roles</span>
+      <div class="acts">
+        <button class="btn pri cvbtn" type="button">Download CV</button>
+        <a class="btn" href="#contact">Contact me</a>
+        <a class="btn" href="https://www.linkedin.com/in/murodjonergashov/">LinkedIn</a>
+        <a class="btn" href="https://github.com/MurodjonErgashov?tab=repositories">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><strong>7 years</strong><span>data engineering and BI</span></div>
+    <div><strong>80+ reports</strong><span>automated at a UAE bank</span></div>
+    <div><strong>4 platforms</strong><span>Azure, Fabric, Databricks, Snowflake</span></div>
+    <div><strong>PMP</strong><span>plus Microsoft DP-700 and PL-300</span></div>
+  </div>
+</div></section>
+
+<style>
+.mx{border-top:2px solid var(--ink)}
+.mrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,12em) minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.mrow h3{font-size:18px;font-weight:800}
+.lv{display:grid;gap:6px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.seg i{height:12px;border-radius:2px;background:var(--line)}
+.seg i.f{background:var(--teal)}
+.lv span{font-size:13px;font-weight:600;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.chips span.lrn{border-style:dashed;color:var(--mute)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.mrow{grid-template-columns:minmax(0,1fr) minmax(0,9em);gap:10px 16px}.mrow .chips{grid-column:1/-1}}
+</style>
+<section class="band alt" id="skills" aria-labelledby="sk-h"><div class="wrap">
+  <h2 id="sk-h">Skills by domain</h2>
+  <p class="sub">Depth across the full data platform, from ingestion to AI. Level is my own assessment, from 1 (learning) to 5 (expert).</p>
+  <div class="mx" id="mx"></div>
+  <div class="key"><span>Filled bars: depth of hands-on production work</span></div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:20px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:10px;align-content:start}
+.svc svg{width:44px;height:44px;color:var(--teal)}
+.svc h3{font-size:20px;font-weight:800}
+.svc p{margin:0}
+.svc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="services" aria-labelledby="sv-h"><div class="wrap">
+  <h2 id="sv-h">How I can help</h2>
+  <p class="sub">Available for consulting engagements alongside full-time roles, remote or in Dubai.</p>
+  <div class="svc">
+    <article>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="20" cy="20" r="11"/><path d="M28 28l12 12"/><path d="M15 20h10M20 15v10"/></svg>
+      <h3>Stack consultation</h3>
+      <p>Choosing and reviewing the right tools for your project and team.</p>
+      <ul><li>Databricks, Fabric, Snowflake or Synapse</li><li>Cost, performance and platform reviews</li><li>Migration and modernisation plans</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="6" width="14" height="10" rx="2"/><rect x="28" y="6" width="14" height="10" rx="2"/><rect x="17" y="32" width="14" height="10" rx="2"/><path d="M13 16v8h22v-8M24 24v8"/></svg>
+      <h3>Architecture design</h3>
+      <p>Target architectures and data models that scale and stay governed.</p>
+      <ul><li>Medallion lakehouse and warehouse design</li><li>Dimensional, Data Vault and canonical models</li><li>Governance, quality and access standards</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 12h10l6 12h20"/><path d="M6 36h10l6-12"/><circle cx="42" cy="24" r="3"/></svg>
+      <h3>End-to-end data platforms</h3>
+      <p>From source systems to dashboards, built and handed over properly.</p>
+      <ul><li>Ingestion, transformation and orchestration</li><li>CI/CD, testing and data quality checks</li><li>Power BI semantic models and reports</li></ul>
+    </article>
+    <article>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="10" width="28" height="28" rx="6"/><circle cx="19" cy="22" r="2.5"/><circle cx="29" cy="22" r="2.5"/><path d="M18 31h12M24 4v6M4 24h6M38 24h6"/></svg>
+      <h3>AI-ready data</h3>
+      <p>The data layer behind LLM and ML use cases.</p>
+      <ul><li>RAG pipelines and vector search</li><li>Feature pipelines for ML models</li><li>Agents and MCP tool integrations</li></ul>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.jobs{display:grid}
+.job{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
+.job h3{font-size:22px;font-weight:800}
+.job .org{font-weight:600;color:var(--teal);margin:4px 0 10px}
+.job ul{margin:0;padding-left:20px;max-width:75ch}
+.job li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--teal) 14%,transparent)}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band alt" id="experience" aria-labelledby="exp-h"><div class="wrap">
+  <h2 id="exp-h">Experience</h2>
+  <p class="sub">From BI and ETL to platform architecture, LLM development and team leadership.</p>
+  <div class="jobs" id="jobs"></div>
+</div></section>
+
+<style>
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.cl{list-style:none;margin:16px 0 0;padding:0}
+.cl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.cl li:first-child{border-top:0}
+.cl .mk{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--on);background:var(--teal)}
+.cl .mk.c{background:var(--claret)}
+.cl b{display:block;font-weight:600}
+.cl span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.creds{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<section class="band" id="credentials" aria-labelledby="cr-h"><div class="wrap creds">
+  <div>
+    <h2 id="cr-h">Certifications</h2>
+    <ul class="cl">
+      <li><span class="mk c">PMP</span><div><b>Project Management Professional (PMP)</b><span>Project Management Institute</span></div></li>
+      <li><span class="mk">DP</span><div><b>Microsoft Certified: Fabric Data Engineer Associate</b><span>Microsoft · DP-700</span></div></li>
+      <li><span class="mk">PL</span><div><b>Microsoft Certified: Power BI Data Analyst Associate</b><span>Microsoft · PL-300</span></div></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Education</h2>
+    <ul class="cl">
+      <li><span class="mk">MS</span><div><b>M.S. Applied Mathematics and Computer Science</b><span>Bukhara State University · 2022 to 2024 · GPA 4.9 / 5.0</span></div></li>
+      <li><span class="mk">BS</span><div><b>B.S. Applied Mathematics and Computer Science</b><span>Bukhara State University · 2018 to 2022 · GPA 4.8 / 5.0</span></div></li>
+    </ul>
+    <h2 style="font-size:24px;margin-top:28px">Languages</h2>
+    <p style="margin:0">English (fluent) · Uzbek (native) · Russian (elementary)</p>
+  </div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+.ways{list-style:none;padding:0;margin:20px 0 0}
+.ways li{padding:12px 0;border-top:1px solid var(--line)}
+.ways span{display:block;font-size:14px;color:var(--mute)}
+.ways a,.ways b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,28px)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:16px/1.4 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);border-radius:6px;padding:11px 12px;width:100%}
+textarea{min-height:140px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.note{margin:0;font-size:15px;min-height:1.5em}
+.note.err{color:var(--claret)}.note.ok{color:var(--teal);font-weight:600}
+.ready{display:none;gap:12px;flex-wrap:wrap}
+.ready.on{display:flex}
+@media(max-width:800px){.contact{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:500px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="contact" aria-labelledby="ct-h"><div class="wrap contact">
+  <div>
+    <h2 id="ct-h">Let's talk</h2>
+    <p style="margin:0;max-width:44ch">Hiring for a data architect, lead or manager role, or need help with your data platform? Send a message and it comes straight to my inbox.</p>
+    <ul class="ways">
+      <li><span>Email</span><a href="mailto:murodjon.ergashov.99@gmail.com">murodjon.ergashov.99@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/murodjonergashov/">linkedin.com/in/murodjonergashov</a></li>
+      <li><span>GitHub</span><a href="https://github.com/MurodjonErgashov?tab=repositories">github.com/MurodjonErgashov</a></li>
+      <li><span>Location</span><b>Dubai, UAE</b></li>
+    </ul>
+  </div>
+  <form id="cf" novalidate>
+    <div class="row2">
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-mail">Your email<input id="f-mail" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label for="f-sub">Subject<input id="f-sub" name="subject" placeholder="Data architect role in Dubai"></label>
+    <label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+    <input class="hp" id="f-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="btn pri" type="submit" id="send">Send message</button></div>
+    <p class="note" id="note" role="status"></p>
+    <div class="ready" id="ready"><a class="btn pri" id="mailgo" href="#">Open in email app</a><button class="btn" type="button" id="copy">Copy message</button></div>
+  </form>
+</div></section>
+
+<style>
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>© 2026 Murodjon Ergashov · Dubai, UAE</span><span id="cvstat" role="status"></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* theme toggle */
+const root=document.documentElement;
+document.getElementById('tog').addEventListener('click',()=>{
+  const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const nxt=cur==='dark'?'light':'dark';root.dataset.theme=nxt;
+  try{localStorage.setItem('theme',nxt);}catch(e){}
+});
+
+/* skills matrix */
+const lvl=['','Learning','Working knowledge','Intermediate','Advanced','Expert'];
+const mx=[
+ {d:"Data engineering",l:5,t:["SQL","Python","PySpark","Spark SQL","Kedro","Apache Airflow","Azure Data Factory","Apache Kafka","Event Hub"]},
+ {d:"Data architecture & modelling",l:5,t:["Dimensional modelling","Data Vault","Medallion lakehouse","Delta Lake","MDM","Canonical models"]},
+ {d:"AI & machine learning",l:4,t:["LLM applications","RAG","Vector search","Azure AI Search","OpenAI API","Ollama","AI agents","MCP","MLflow"]},
+ {d:"Cloud platforms",l:4,t:["Microsoft Azure","Microsoft Fabric","Databricks","Snowflake","Azure Synapse","ADLS","Azure Functions","Logic Apps","AWS","Google Cloud"]},
+ {d:"On-prem big data",l:4,t:["Hadoop","Hive","Trino","Oozie","SQL Server","Oracle"]},
+ {d:"BI & analytics",l:5,t:["Power BI","DAX","Semantic models","Row-level security","Power Automate","SSRS"]},
+ {d:"DevOps & governance",l:4,t:["GitHub Actions","Azure DevOps","Git","Unity Catalog","Data quality rules","Fabric governance"]},
+ {d:"Delivery & leadership",l:4,t:["Project management (PMP)","Stakeholder management","Requirements and ROI","Mentoring","Handover"]}
+];
+document.getElementById('mx').innerHTML=mx.map(r=>`<div class="mrow${r.ai?' ai':''}"><h3>${esc(r.d)}</h3><div class="lv" aria-label="${esc(lvl[r.l])}, ${r.l} of 5"><div class="seg">${[1,2,3,4,5].map(i=>`<i class="${i<=r.l?'f':''}"></i>`).join('')}</div><span>${esc(lvl[r.l])}</span></div><div class="chips">${r.t.map(t=>`<span>${esc(t)}</span>`).join('')}${(r.lrn||[]).map(t=>`<span class="lrn">${esc(t)}, learning</span>`).join('')}</div></div>`).join('');
+
+/* experience */
+const jobs=[
+ {when:"Jul 2026 to present",title:"Senior Solution Data Engineer",org:"Emirates NBD · Dubai",pts:["Automated the reporting team's daily BAU work, converting more than 80 manual reports into automated pipelines.","Build and maintain structured data pipelines in Kedro, with data quality rules that validate data before it reaches downstream reports.","Prepare deployment scripts and release pipelines to production through GitHub Actions as part of the CI/CD workflow.","Lead data discovery across agent, service request, leads and other analytical domains, and write optimised queries for reporting tools.","Contribute to the bank's LLM-based chatbot: preparing and indexing content in a vector store with Azure AI Search for retrieval-augmented generation."],tags:["Hive","Trino","Kedro","GitHub Actions","Power BI","Azure AI Search","RAG"]},
+ {when:"Jun 2024 to Jun 2026",title:"Senior Data Engineer",org:"Group AMANA · Dubai",pts:["Led data analytics projects for Finance, HR and Plant & Logistics, owning the full data engineering process on Databricks, Synapse pipelines, dedicated SQL pools and Logic Apps.","Designed data marts with dimension, fact and snapshot tables, integrating on-prem servers, Oracle PVOs, logistics APIs, SharePoint and SFTP sources.","Handed over the full data engineering process and dashboards for Cost Control, Procurement and Business Development to external consultants.","Built finance revenue models and Power BI dashboards with custom measures and KPIs, plus Power Automate alerts on critical trends.","Migrated pipelines from Synapse to ADF on a shared integration runtime and set up CI/CD in Azure DevOps for ADF and Databricks.","Gathered requirements with business leaders and selected use cases with the highest ROI."],tags:["Databricks","Azure Synapse","ADF","Azure DevOps","Power BI"]},
+ {when:"Nov 2022 to May 2024",title:"Data Engineer Consultant",org:"WIZETECH Solutions",pts:["Orchestrated pipelines with Apache Airflow across multiple cloud connectors and built a Spark lakehouse with transformation and logging layers.","Created MDM dimensions for the gaming domain and source-wise models in dbt (models, macros, snapshots) for SAP, FTP and file systems.","Built dimension and fact tables in Snowflake; combined Data Vault and dimensional models on Delta Lake.","Managed metadata across metastores with Unity Catalog; CI/CD with GitHub Actions and production-only conditional pipelines.","Migrated Cognos reports and their logic to a Fabric warehouse and rebuilt them in Power BI.","Built and tracked machine learning models in Python with MLflow alongside data platform work."],tags:["Airflow","dbt","Snowflake","Delta Lake","Unity Catalog","MLflow"]},
+ {when:"Mar 2020 to Oct 2022",title:"BI & ETL Engineer Consultant",org:"WIZETECH Solutions",pts:["Designed ERDs and logical, physical and dimensional models with star and snowflake schemas; tuned stored procedures and views.","Built ETL on Azure and Databricks with PySpark, ADLS, Azure SQL and serverless and dedicated SQL pools.","Processed XML and JSON files with ADF and delivered Power BI reports for sales, transport and fuel management with complex DAX."],tags:["PySpark","Azure SQL","SQL Server","ADF","Power BI","DAX"]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.title)}</h3><p class="org">${esc(j.org)}</p><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="tags">${j.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+
+/* CV download: Claude-hosted pages use the downloads capability, other hosts a plain download link */
+const stat=document.getElementById('cvstat');
+const FN='Murodjon_Ergashov_CV.pdf';
+const inClaude=!!(window.claude&&window.claude.use);
+const dlP=inClaude?window.claude.use("downloads").catch(()=>null):Promise.resolve(null);
+const plain=()=>{const a=document.createElement('a');a.href='cv.pdf';a.download=FN;document.body.appendChild(a);a.click();a.remove();};
+document.querySelectorAll('.cvbtn').forEach(b=>b.addEventListener('click',async()=>{
+  if(!inClaude){plain();return;}
+  stat.textContent='Preparing CV…';
+  try{
+    const d=await dlP;if(!d)throw new Error('none');
+    const r=await fetch('cv.pdf');if(!r.ok)throw new Error('fetch');
+    await d.save({filename:FN,data:await r.blob()});
+    stat.textContent='CV download started.';
+  }catch(e){stat.innerHTML='CV: <a href="cv.pdf" target="_blank" rel="noopener">open the PDF</a>';}
+}));
+
+/* contact form: sends to the inbox through FormSubmit; falls back to email app or copy */
+const TO='murodjon.ergashov.99@gmail.com';
+const ENDPOINT='https://formsubmit.co/ajax/'+TO;
+const f=document.getElementById('cf'),note=document.getElementById('note'),ready=document.getElementById('ready'),go=document.getElementById('mailgo'),cp=document.getElementById('copy'),send=document.getElementById('send');
+const v=k=>f.elements[k].value.trim();
+let text='';
+try{const s=JSON.parse(localStorage.getItem('cf-draft')||'{}');for(const k of ['name','email','subject','message'])if(s[k])f.elements[k].value=s[k];}catch(e){}
+f.addEventListener('input',()=>{try{localStorage.setItem('cf-draft',JSON.stringify({name:v('name'),email:v('email'),subject:v('subject'),message:f.elements.message.value}));}catch(e){}});
+const fallback=sub=>{
+  go.href=`mailto:${TO}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(text)}`;
+  note.className='note err';note.textContent=`The message could not be sent from this page. Please send it from your email app, or copy it and email ${TO}.`;
+  ready.classList.add('on');
+};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(f.elements._honey.value)return;
+  const miss=[];if(!v('name'))miss.push('your name');if(!/^\S+@\S+\.\S+$/.test(v('email')))miss.push('a valid email');if(!v('message'))miss.push('a message');
+  if(miss.length){note.className='note err';note.textContent='Please add '+miss.join(', ')+'.';return;}
+  const sub=v('subject')||'New message from your website';
+  text=`${v('message')}\n\n${v('name')}\n${v('email')}`;
+  ready.classList.remove('on');send.disabled=true;note.className='note';note.textContent='Sending…';
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),_replyto:v('email'),_subject:sub,message:v('message'),_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&String(j.success)==='true'){
+      note.className='note ok';note.textContent='Thank you. Your message has been sent and I will reply by email.';
+      f.reset();try{localStorage.removeItem('cf-draft');}catch(e){}
+    }else fallback(sub);
+  }catch(err){fallback(sub);}
+  finally{send.disabled=false;}
+});
+cp.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(`To: ${TO}\nSubject: ${v('subject')||'New message from your website'}\n\n${text}`);note.className='note';note.textContent='Copied. Paste it into an email to '+TO+'.';}
+  catch(e){note.textContent='Copy was blocked by the browser. Please email '+TO+' directly.';}
+});
+}
+</script>
+</body>
+</html>
