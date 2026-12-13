@@ -190,11 +190,12 @@ a{color:var(--teal)}
 
 <style>
 .proj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:20px}
-.pcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:grid;gap:12px;align-content:start}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:12px}
 .pcard .kind{font-size:13px;font-weight:600;color:var(--claret);letter-spacing:.02em}
 .pcard h3{font-size:22px;font-weight:800}
 .pcard p{margin:0}
-.pcard .acts{margin-top:4px}
+.pcard .tags{margin-top:0}
+.pcard .acts{margin-top:auto;padding-top:8px}
 </style>
 <section class="band" id="projects" aria-labelledby="pr-h"><div class="wrap">
   <h2 id="pr-h">ML / AI projects</h2>
