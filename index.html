@@ -8,8 +8,7 @@
 <script>
 try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}
 </script>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d7680'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='30' fill='%23ffffff'%3EME%3C/text%3E%3Crect x='14' y='49' width='36' height='4' rx='2' fill='%23ff7aa2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +43,7 @@ a{color:var(--teal)}
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:8px;padding:10px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;min-height:44px}
-.brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.brand svg{width:36px;height:36px;flex:none}
 .top b{font-weight:800;font-size:18px;white-space:nowrap}
 @media(max-width:380px){.top b{font-size:16px}}
 .top nav{display:flex;gap:2px;flex-wrap:wrap}
@@ -59,7 +58,7 @@ a{color:var(--teal)}
 @media(max-width:420px){.top .cvbtn{padding:0 12px;font-size:15px}}
 </style>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#hname" aria-label="Murodjon Ergashov, back to top"><img src="favicon.svg" alt="" width="36" height="36"><b>Murodjon Ergashov</b></a>
+  <a class="brand" href="#hname" aria-label="Murodjon Ergashov, back to top"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0d7680"/><text x="32" y="42" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="30" fill="#ffffff">ME</text><rect x="14" y="49" width="36" height="4" rx="2" fill="#ff7aa2"/></svg><b>Murodjon Ergashov</b></a>
   <nav aria-label="Sections"><a href="#skills">Skills</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#projects">ML / AI</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
   <button class="tog" id="tog" type="button" aria-label="Switch light or dark theme" title="Light / dark">
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -325,7 +324,8 @@ const projects=[
  {kind:"Machine learning",title:"Energy forecasting",text:"A machine learning project that forecasts energy consumption from historical data, with a small web app on top for viewing the forecasts.",tags:["Python","Machine learning","Time series","Web app"],links:[{label:"Open live app",href:"https://murodjonergashov.github.io/Energy-Forcasting-ML/app/index.html",pri:true},{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Energy-Forcasting-ML"}]},
  {kind:"Machine learning",title:"Fashion recommender",text:"A two-stage recommender for fashion retail: candidate generation first, then a learning-to-rank model that picks the top items for each customer, with a report page showing the results.",tags:["Python","Recommender system","LightGBM","Learning to rank"],links:[{label:"Open live report",href:"https://murodjonergashov.github.io/Fashion-Recommender-ML/reports/index.html",pri:true},{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Fashion-Recommender-ML"}]},
  {kind:"NLP / LLM",title:"Job matcher",text:"Extracts skills from job ads, estimates salary bands and matches a CV to the most relevant jobs by meaning, not keywords, with a report page showing the results.",tags:["Python","NLP","LLM","Embeddings"],links:[{label:"Open live report",href:"https://murodjonergashov.github.io/Job-Matcher-NLP/reports/index.html",pri:true},{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Job-Matcher-NLP"}]},
- {kind:"LLM / RAG",title:"Contract review assistant",text:"Answers questions about contracts with citations to the exact clause, says not found when a clause is missing, and is measured with an automated eval suite.",tags:["Python","RAG","LLM","Evals"],links:[{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Contract-Review-RAG",pri:true}]}
+ {kind:"LLM / RAG",title:"Contract review assistant",text:"Answers questions about contracts with citations to the exact clause, says not found when a clause is missing, and is measured with an automated eval suite.",tags:["Python","RAG","LLM","Evals"],links:[{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Contract-Review-RAG",pri:true}]},
+ {kind:"LLM / Agents",title:"E-commerce analytics agent",text:"An agent that answers business questions in plain English: it writes read-only SQL through its own MCP server, checks the result and explains it with a chart.",tags:["Python","MCP","Claude","Text-to-SQL"],links:[{label:"View on GitHub",href:"https://github.com/MurodjonErgashov/Ecommerse-Agent-MCP",pri:true}]}
 ];
 document.getElementById('proj').innerHTML=projects.map(p=>`<article class="pcard"><span class="kind">${esc(p.kind)}</span><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="acts">${p.links.map(l=>`<a class="btn${l.pri?' pri':''}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('')}</div></article>`).join('');
 
